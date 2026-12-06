@@ -1,2 +1,42 @@
 # COVID-19 Policy and Outcomes Dashboard
-COVID-19 Policy and Outcomes Dashboard
+
+An updated version of the University of Buckingham MSc dashboard coursework, using the original supplied OxCGRT snapshot from March to May 2020. The application makes the historical data explorable with an indicator selector, date selector, geographical filter, country comparison chart and sortable country observations.
+
+## Run the application
+
+Extract the ZIP, open a terminal in the extracted folder, and create an environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it using `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` in macOS/Linux. Then run:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:8050 in a browser. The geographical map uses bundled Plotly.js v2.35.2 world topology. No API key, token or external map service is required. The map asset is attributed in THIRD_PARTY_NOTICES.txt; the country table remains authoritative for reported coverage where a historical country code has no polygon at this map resolution. The application reads CSVs directly rather than loading precomputed Python objects.
+
+## Data treatment
+
+The original snapshot is retained without changing missing values. Dates and numeric fields are validated; country/date duplicates cause an explicit error. The country lookup is reduced to one mapping per country code; ambiguous mappings are labelled Multiple regions, while unmapped countries remain visible. Cases and deaths are cumulative reported counts. The two policy indicators are ordinal scores and the stringency index is a composite measure. The application does not calculate a misleading global sum of policy scores or claim causal effects.
+
+## Verified data coverage
+
+The supplied source contains 14,013 country-date records for 173 country codes, from 1 March to 20 May 2020. The five indicators include missing reported values, which are deliberately retained rather than imputed. At the final snapshot date, confirmed cases were available for 171 of 173 country codes.
+
+## Application verification
+
+The [browser validation run](https://github.com/LeonardLeo/Data-Exploration-and-Visualization-Coursework-2/actions/runs/47703238513) passed all five original-data tests, extracted and launched the packaged application, switched the indicator and regional filters, verified rendered choropleth country shapes with external requests blocked, and checked for horizontal overflow at 1440 px and 390 px. Actual desktop and mobile screenshots are included in the workflow artifacts. The original snapshot and region mapping remain unchanged.
+
+## Validation
+
+```bash
+python -m unittest -v test_app
+```
+
+The tests use the actual supplied historical data, check all five indicators, ensure missing reports remain missing, verify empty filters and check the application routes. The package is assembled by a strict allowlist. The original assignment brief, reports, token file, cached model objects and duplicate assets are excluded.
+
+Data source: Oxford COVID-19 Government Response Tracker (OxCGRT), original coursework snapshot supplied in 2024. Consult the [OxCGRT project](https://www.bsg.ox.ac.uk/research/covid-19-government-response-tracker) and its applicable source-data terms before public redistribution. This historical application is not current public-health surveillance.

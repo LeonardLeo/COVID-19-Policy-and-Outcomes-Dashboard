@@ -1,0 +1,15 @@
+{
+  "rows": 14013,
+  "country_codes": 173,
+  "date_start": "2020-03-01",
+  "date_end": "2020-05-20",
+  "duplicate_country_dates": 0,
+  "missing_by_metric": {
+    "ConfirmedCases": 2103,
+    "ConfirmedDeaths": 2103,
+    "StringencyIndex": 0,
+    "School closing": 0,
+    "Stay at home requirements": 0
+  },
+  "ambiguous_region_codes": 6
+}
