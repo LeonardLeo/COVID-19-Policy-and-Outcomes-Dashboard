@@ -2,6 +2,12 @@
 
 An updated version of the University of Buckingham MSc dashboard coursework, using the original supplied OxCGRT snapshot from March to May 2020. The application makes the historical data explorable with an indicator selector, date selector, geographical filter, country comparison chart and sortable country observations.
 
+## Dashboard preview
+
+![Desktop dashboard](browser-review/desktop.jpg)
+
+[Regional filter preview](browser-review/filter.jpg) · [Mobile layout](browser-review/mobile.jpg)
+
 ## Run the application
 
 Extract the ZIP, open a terminal in the extracted folder, and create an environment:
