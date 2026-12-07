@@ -70,7 +70,7 @@ def create_app(frame=None):
                      html.H1("COVID-19 Policy & Outcomes"),
                      html.P("Explore reported cases, deaths and government-response measures across countries.",
                             className="intro"),
-                     html.Span(f"{info['date_start']} to {info['date_end']}  •  OxCGRT coursework snapshot",className="date-badge")]),
+                     html.Span(f"{info['date_start']} to {info['date_end']}  •  OxCGRT historical snapshot",className="date-badge")]),
         html.Section([metric_card("Country codes",str(info["country_codes"]),"In the original snapshot"),
                       metric_card("Country-day records",f"{info['rows']:,}","Before interactive filtering"),
                       metric_card("Reported values",html.Span(id="coverage"),"Selected indicator and date")],className="metrics"),
@@ -86,7 +86,7 @@ def create_app(frame=None):
                       dash_table.DataTable(id="observations",columns=[{"name":"Country","id":"CountryName"},{"name":"Region","id":"Region"},{"name":"Reported value","id":"Value"}],page_size=10,sort_action="native",
                           style_table={"overflowX":"auto"},style_header={"backgroundColor":"#eaf1ed","fontWeight":"bold"},
                           style_cell={"textAlign":"left","padding":"10px","fontFamily":"Arial","fontSize":13,"minWidth":"0","whiteSpace":"normal"},style_cell_conditional=[{"if":{"column_id":"CountryName"},"width":"42%"},{"if":{"column_id":"Region"},"width":"32%"},{"if":{"column_id":"Value"},"width":"26%","textAlign":"right"}])],className="panel"),
-        html.Footer("University of Buckingham MSc coursework redevelopment · Historical reported data only. Observational comparisons do not establish policy effectiveness. Missing and ambiguous regions are not silently reassigned.")
+        html.Footer("Historical reported data only. Observational comparisons do not establish policy effectiveness. Missing and ambiguous regions are not silently reassigned.")
     ])
     @app.callback(Output("map","figure"),Output("trend","figure"),Output("observations","data"),Output("coverage","children"),
                   Input("metric","value"),Input("date","value"),Input("region","value"),Input("countries","value"))
