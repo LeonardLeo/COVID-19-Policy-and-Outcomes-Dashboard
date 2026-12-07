@@ -18,6 +18,7 @@ jobs:
       - run: python -m unittest -v test_app test_timeseries_analysis
       - run: python timeseries_analysis.py
       - run: python package_app.py
+      - run: python review_charts.py
       - uses: actions/upload-artifact@v4
         with:
           name: COVID-19-Policy-and-Outcomes-Dashboard

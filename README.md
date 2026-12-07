@@ -52,3 +52,17 @@ python -m unittest -v test_app
 The tests use the actual supplied historical data, check all five indicators, ensure missing reports remain missing, verify empty filters and check the application routes. The package is assembled by a strict allowlist. The package contains only the application, source data, dependencies, tests and required geographical assets.
 
 Data source: Oxford COVID-19 Government Response Tracker (OxCGRT), historical snapshot from March to May 2020. Consult the [OxCGRT project](https://www.bsg.ox.ac.uk/research/covid-19-government-response-tracker) and its applicable source-data terms before public redistribution. This historical application is not current public-health surveillance.
+
+## Extended analytical findings
+
+The [verified time-series execution](https://github.com/LeonardLeo/COVID-19-Policy-and-Outcomes-Dashboard/actions/runs/47789643392) passed seven tests. Across 81 days and 173 country codes, daily case/death reporting coverage ranged from 42 to 171 countries; policy indicators had 173 reported values per day.
+
+There were 11,574 eligible consecutive-day changes for each cumulative outcome, eight negative case changes and no negative death changes in this snapshot.
+
+| Policy lag | Countries eligible | Median within-country Spearman rho |
+| ---: | ---: | ---: |
+| 0 days | 169 | 0.3044 |
+| 7 days | 169 | 0.2988 |
+| 14 days | 168 | 0.2593 |
+
+These descriptive associations are consistent with joint changes in policies and reporting through the early pandemic. They do not identify the effect of policies on infections or deaths.
