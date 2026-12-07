@@ -27,7 +27,7 @@ Open http://127.0.0.1:8050 in a browser. The geographical map uses bundled Plotl
 
 ## Data treatment
 
-The original snapshot is retained without changing missing values. Dates and numeric fields are validated; country/date duplicates cause an explicit error. The country lookup is reduced to one mapping per country code; ambiguous mappings are labelled Multiple regions, while unmapped countries remain visible. Cases and deaths are cumulative reported counts. The two policy indicators are ordinal scores and the stringency index is a composite measure. The application does not calculate a misleading global sum of policy scores or claim causal effects.
+Missing values in the source snapshot are preserved. Dates and numeric fields are validated; country/date duplicates cause an explicit error. The country lookup is reduced to one mapping per country code; ambiguous mappings are labelled Multiple regions, while unmapped countries remain visible. Cases and deaths are cumulative reported counts. The two policy indicators are ordinal scores and the stringency index is a composite measure. The application does not calculate a misleading global sum of policy scores or claim causal effects.
 
 ## Verified data coverage
 
@@ -41,7 +41,7 @@ Associations compare country-specific rank correlations rather than pooling all 
 
 ## Application verification
 
-The [browser validation run](https://github.com/LeonardLeo/Data-Exploration-and-Visualization-Coursework-2/actions/runs/47703238513) passed all five original-data tests, extracted and launched the packaged application, switched the indicator and regional filters, verified rendered choropleth country shapes with external requests blocked, and checked for horizontal overflow at 1440 px and 390 px. Actual desktop and mobile screenshots are included in the workflow artifacts. The original snapshot and region mapping remain unchanged.
+The [browser validation run](https://github.com/LeonardLeo/Data-Exploration-and-Visualization-Coursework-2/actions/runs/47703238513) passed all five original-data tests, extracted and launched the packaged application, switched the indicator and regional filters, verified rendered choropleth country shapes with external requests blocked, and checked for horizontal overflow at 1440 px and 390 px. Actual desktop and mobile screenshots are included in the workflow artifacts. The checks use the supplied snapshot and region mapping.
 
 ## Validation
 
